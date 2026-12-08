@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise 💌</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap');
+
+:root {
+  --pink: #f4c5d5;
+  --rose: #df8eae;
+  --lavender: #d9c8ed;
+  --cream: #fffaf3;
+  --text: #75566a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  background: linear-gradient(135deg,#fff0f4,#f4edff,#fff5e9);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+h1,h2 {
+  font-family: 'Playfair Display',serif;
+}
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  padding: 25px 15px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.screen.active {
+  display: flex;
+  animation: fade .7s ease;
+}
+
+@keyframes fade {
+  from {opacity:0;transform:translateY(15px);}
+  to {opacity:1;transform:translateY(0);}
+}
+
+.card {
+  background: #ffffffd9;
+  width: 100%;
+  max-width: 440px;
+  padding: 35px 22px;
+  border-radius: 28px;
+  box-shadow: 0 12px 40px #c28ba52b;
+  border: 1px solid white;
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  font-size: clamp(32px,8vw,43px);
+  margin: 15px 0;
+}
+
+h2 {
+  font-size: 27px;
+  margin: 15px 0;
+}
+
+p {
+  line-height: 1.8;
+  margin: 12px 0;
+}
+
+.icon {
+  font-size: 65px;
+  margin-bottom: 15px;
+  display: block;
+}
+
+.btn {
+  border: none;
+  border-radius: 30px;
+  padding: 14px 25px;
+  margin: 10px 5px;
+  background: linear-gradient(120deg,#eea2bb,#c7a8e3);
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px 15px #d39bb755;
+  transition: .3s;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+}
+
+.no-btn {
+  background: #e6d8ed;
+  color: #927b9b;
+}
+
+.hidden {
+  display: none;
+}
+
+#noMessage {
+  background: #fff0f5;
+  border-radius: 15px;
+  padding: 15px;
+  color: #bb7194;
+  font-family: 'Caveat',cursive;
+  font-size: 23px;
+  margin: 15px 0;
+}
+
+.floating {
+  position: fixed;
+  bottom: -30px;
+  pointer-events: none;
+  animation: floatUp 7s linear forwards;
+  z-index: 1;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* PASSWORD */
+
+.pin-dots {
+  font-size: 30px;
+  letter-spacing: 12px;
+  color: #d78dab;
+  margin: 25px 0;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3,60px);
+  justify-content: center;
+  gap: 12px;
+}
+
+.keypad button {
+  height: 55px;
+  border: 0;
+  border-radius: 15px;
+  background: #fceaf1;
+  color: #865e77;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+#error {
+  color: #c16f92;
+  font-size: 13px;
+  min-height: 22px;
+}
+
+/* MAIN PAGE */
+
+.main-page {
+  display: none;
+  max-width: 750px;
+  margin: auto;
+  padding: 20px 17px 70px;
+  animation: fade .8s;
+}
+
+.main-page.active {
+  display: block;
+}
+
+.hero {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero-content {
+  max-width: 550px;
+}
+
+.hero h1 {
+  font-size: clamp(43px,10vw,65px);
+}
+
+.section {
+  padding: 45px 0;
+  text-align: center;
+}
+
+.section p {
+  color: #977c8c;
+}
+
+.letter {
+  background: #fffdf8;
+  padding: 28px;
+  border-radius: 18px;
+  text-align: left;
+  line-height: 1.9;
+  font-family: 'Caveat',cursive;
+  font-size: 20px;
+  white-space: pre-line;
+  box-shadow: 0 8px 25px #9c71851a;
+}
+
+/* PHOTO GALLERY */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.photo {
+  background: white;
+  padding: 9px 9px 15px;
+  box-shadow: 0 5px 15px #b995a522;
+  transform: rotate(-2deg);
+}
+
+.photo:nth-child(even) {
+  transform: rotate(2deg);
+}
+
+.photo img {
+  width: 100%;
+  aspect-ratio: 1/1.1;
+  object-fit: cover;
+}
+
+.photo p {
+  font-family: 'Caveat',cursive;
+  font-size: 18px;
+  margin: 5px 0 0;
+}
+
+/* MEMORIES */
+
+.memory {
+  text-align: left;
+  border-left: 3px solid #e6a4bf;
+  padding: 10px 18px;
+  margin: 22px 0;
+}
+
+.memory h3 {
+  font-family: 'Playfair Display',serif;
+  margin-bottom: 5px;
+}
+
+
+.memory {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #fff0f5;
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 15px;
+    text-align: left;
+}
+
+.memory img {
+    width: 85px;
+    height: 85px;
+    object-fit: cover;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+.memory-text {
+    flex: 1;
+}
+
+.memory h3 {
+    margin-top: 0;
+    font-size: 16px;
+}
+
+.memory p {
+    margin-bottom: 0;
+    font-size: 13px;
+}
+/* SECRET MESSAGES */
+
+.wish {
+  background: #fff3f8;
+  padding: 20px;
+  border-radius: 18px;
+  margin: 10px 0;
+  font-family: 'Caveat',cursive;
+  font-size: 21px;
+  cursor: pointer;
+  border: 1px solid #f2dce7;
+  color: #93647e;
+  width: 100%;
+}
+
+.wish-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 10px;
+}
+
+.wish.revealed {
+  background: #f1eaff;
+}
+
+/* CAKE */
+
+.cake {
+  font-size: 85px;
+  cursor: pointer;
+  margin: 15px;
+  display: inline-block;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  50% {transform:translateY(-10px);}
+}
+
+.music {
+  position: fixed;
+  bottom: 18px;
+  right: 15px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: #e8a3bd;
+  color: white;
+  font-size: 20px;
+  z-index: 10;
+  cursor: pointer;
+}
+
+#confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+@media(max-width:370px) {
+  .card {padding:27px 15px;}
+  .gallery {gap:9px;}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<button class="music" onclick="toggleMusic()" id="musicBtn">♫</button>
+
+<!-- =================================
+     SCREEN 1: WELCOME QUESTION
+================================== -->
+
+<section class="screen active" id="welcome">
+<div class="card">
+
+<span class="icon">💌</span>
+
+<h1>Are You Excited for Your Surprise?💗</h1>
+
+
+<div id="noMessage" class="hidden">
+  Don't you love me? 👉🏻👈🏻🥺
+  <br>
+  Please say YES na! 🥹💕
+  <br>😭💔🥺
+</div>
+
+<button class="btn" onclick="sayYes()">YES!❤️</button>
+
+<button class="btn no-btn" id="noBtn"
+onclick="sayNo()">NO!😕</button>
+
+</div>
+</section>
+
+
+<!-- =================================
+     SCREEN 2: YES CELEBRATION
+================================== -->
+
+<section class="screen" id="celebration">
+<div class="card">
+
+<span class="icon">🥰💗</span>
+
+<h1>Yayyyyy!</h1>
+
+<h2>I knew you were excited! ❤️</h2>
+
+<p>Okay, now I have something special for you...</p>
+
+<button class="btn" onclick="showScreen('password')">
+Let's Begin 💌
+</button>
+
+</div>
+</section>
+
+
+<!-- =================================
+     SCREEN 3: PASSWORD
+================================== -->
+
+<section class="screen" id="password">
+<div class="card">
+
+<span class="icon">🔐</span>
+
+<h1>For Shubham ❤️</h1>
+
+
+<p>Enter the special date to unlock your surprise.</p>
+
+<p><small>Hint: Our DOB 💗</small></p>
+
+<div class="pin-dots" id="dots">○ ○ ○ ○</div>
+
+<div class="keypad">
+<button onclick="press(1)">1</button>
+<button onclick="press(2)">2</button>
+<button onclick="press(3)">3</button>
+<button onclick="press(4)">4</button>
+<button onclick="press(5)">5</button>
+<button onclick="press(6)">6</button>
+<button onclick="press(7)">7</button>
+<button onclick="press(8)">8</button>
+<button onclick="press(9)">9</button>
+<button onclick="clearPin()">C</button>
+<button onclick="press(0)">0</button>
+<button onclick="backspace()">⌫</button>
+</div>
+
+<p id="error"></p>
+
+</div>
+</section>
+
+
+<!-- =================================
+     SCREEN 4: MAIN BIRTHDAY WEBSITE
+================================== -->
+
+<main class="main-page" id="birthday">
+
+<!-- HERO -->
+
+<header class="hero">
+<div class="hero-content">
+
+<span class="icon">🎂</span>
+
+<p>TO MY FAVOURITE PERSON ❤️</p>
+
+<h1>Happy Birthday,Baby!</h1>
+
+<p>
+Today is all about you.
+A little corner of the internet filled
+with our memories and all my love.
+</p>
+
+<button class="btn"
+onclick="scrollToSection('letter')">
+Open Your Surprise 💗
+</button>
+
+</div>
+</header>
+
+
+<!-- BIRTHDAY LETTER -->
+
+<section class="section" id="letter">
+
+<h2>My Love 💌</h2>
+
+<p>A little letter from my heart.</p>
+
+<div class="letter">
+
+Happy Birthday, my love! ❤️
+
+I don't know how to put all my feelings into words,
+but I want you to know how special you are to me.
+
+Who knew that one little message would turn into such 
+a beautiful love story?✨😍
+
+On your special day, I wish you endless happiness, success,
+good health and everything you've ever dreamed of.
+
+Thank you for all the little things.
+
+I want to make a million more memories with you.
+
+I LOVE YOU SO MUCH! 🥹❤️
+
+Forever yours,
+Your favourite person 💗
+
+</div>
+
+</section>
+
+
+<!-- PHOTO GALLERY -->
+
+<section class="section">
+
+<h2>Our Little World 📸</h2>
+
+<p>Our memories together.</p>
+
+<div class="gallery">
+
+<!-- ADD YOUR PHOTO HERE -->
+<div class="photo">
+<img src= "D:\Downloads\WhatsApp Image 2026-12-08 at 3.20.47 PM.jpeg" alt="Our first photo">
+<p>Our first photo ❤️</p>
+</div>
+
+<div class="photo">
+<img src="" alt="Our second photo">
+<p>My favourite person 💗</p>
+</div>
+
+<div class="photo">
+<img src="photo3.jpg" alt="Our third photo">
+<p>Our happy moments 🥹</p>
+</div>
+
+<div class="photo">
+<img src="photo4.jpg" alt="Our fourth photo">
+<p>Forever memories ✨</p>
+</div>
+
+<div class="photo">
+<img src="photo5.jpg" alt="Our fifth photo">
+<p>Just us 💕</p>
+</div>
+
+<div class="photo">
+<img src="photo6.jpg" alt="Our sixth photo">
+<p>My happy place 🫶</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- OUR MEMORIES -->
+
+<section class="section">
+
+<h2>Our Story So Far 🧸</h2>
+
+<div class="memory">
+    <img src="first-message.jpg" alt="Our first message">
+    <div class="memory-text">
+        <h3>💌 9 June – Our First Message</h3>
+        <p>The beginning of our beautiful story.</p>
+    </div>
+</div>
+
+<div class="memory">
+    <img src="first-meet.jpg" alt="Our first meet">
+    <div class="memory-text">
+        <h3>🍟 1 July – Our First Meet</h3>
+        <p>Our first meeting at McDonald's.</p>
+    </div>
+</div>
+
+<div class="memory">
+    <img src="movie-date.jpg" alt="Our movie date">
+    <div class="memory-text">
+        <h3>🎬 16 July – Our First Movie Date</h3>
+        <p>
+            Evil Dead! And me giving you side-eye
+            because why this movie? 😭
+            Then we ate the wrong dosa. 🫠
+        </p>
+    </div>
+</div>
+
+<div class="memory">
+    <img src="love-you.jpg" alt="Our special memory">
+    <div class="memory-text">
+        <h3>❤️ 1 August – I Love You</h3>
+        <p>The day you said those three special words.</p>
+    </div>
+</div>
+
+<div class="memory">
+    <img src="october-memory.jpg" alt="October memory">
+    <div class="memory-text">
+        <h3>🌙 16 October – Another Memory</h3>
+        <p>Another beautiful chapter of our story.</p>
+    </div>
+</div>
+
+</section>
+
+<!-- ADD MORE MEMORIES BY COPYING A MEMORY DIV -->
+
+</section>
+
+
+<!-- HIDDEN LOVE MESSAGES -->
+
+<section class="section">
+
+<h2>Little Reasons I Love You 💗</h2>
+
+<p>Tap each card for a little surprise.</p>
+
+<div class="wish-grid">
+
+<button class="wish"
+onclick="reveal(this,'You are my favourite notification. ❤️')">
+Tap Me 💌
+</button>
+
+<button class="wish"
+onclick="reveal(this,'I would choose you in every lifetime. 🥹')">
+Tap Me 💗
+</button>
+
+<button class="wish"
+onclick="reveal(this,'You make even ordinary days special. ✨')">
+Tap Me 🌸
+</button>
+
+<button class="wish"
+onclick="reveal(this,'You are my favourite person. Always. 💕')">
+Tap Me 🫶
+</button>
+
+<button class="wish"
+onclick="reveal(this,'I am so proud of you. ❤️')">
+Tap Me 🥺
+</button>
+
+<button class="wish"
+onclick="reveal(this,'More memories, more laughter and more us. 💍')">
+Tap Me 💖
+</button>
+
+</div>
+
+</section>
+
+
+<!-- VIRTUAL BIRTHDAY CAKE -->
+
+<section class="section">
+
+<h2>A Birthday Cake For You 🎂</h2>
+
+<p>Make a wish and blow out the candles!</p>
+
+<div class="cake" id="cake" onclick="cutCake()">
+🎂
+</div>
+
+<p id="cakeText">Happy Birthday, birthday boy! ❤️</p>
+
+<button class="btn" onclick="blowCandles()">
+Blow Candles 🕯️
+</button>
+
+</section>
+
+<!-- SPOTIFY MUSIC SECTION -->
+
+<section class="section">
+
+<h2>Our Little Love Song 🎶</h2>
+
+<p>A song that reminds me of you. ❤️</p>
+
+<div style="
+background:#ffffff;
+padding:15px;
+border-radius:20px;
+box-shadow:0 8px 25px #c28ba522;
+">
+
+<iframe
+style="border-radius:12px"
+src="https://open.spotify.com/track/3FS3ItpUATpALLi90uvkde?si=D4zS7VyOTP-CEhROq9T13w&utm_source=whatsapp&sci=spotify%3Acard-config%3A7P1C4ZFAH9pIw3lRsjSEB9"
+width="100%"
+height="152"
+frameBorder="0"
+allowfullscreen=""
+allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+loading="lazy">
+</iframe>
+
+</div>
+
+</section>
+
+<!-- FINAL SURPRISE -->
+
+<section class="section">
+
+<h2>One Last Thing... 🥺</h2>
+
+<p>I have one more little message for you.</p>
+
+<button class="btn" onclick="showSecret()">
+Open Your Secret Message 💌
+</button>
+
+<div id="secret" class="letter hidden" style="margin-top:20px">
+You are my favourite plot twist,
+my happiest thought and my
+most special person.
+
+I love you, Shubham. ❤️
+</div>
+
+<h2 style="margin-top:40px">
+Happy Birthday Once Again! 🎉
+</h2>
+
+<p>With lots of love and kisses! 💋</p>
+
+<span class="icon">❤️✨🧸</span>
+
+</section>
+
+</main>
+
+
+<script>
+
+// ======================================
+// CUSTOMISE YOUR WEBSITE HERE
+// ======================================
+
+// CHANGE YOUR PASSWORD
+const SECRET_PASSWORD = "1516";
+
+// CHANGE RECIPIENT NAME IN HTML
+// CHANGE ALL PHOTOS IN THE GALLERY
+// CHANGE LETTER AND MEMORIES IN HTML
+
+
+// ======================================
+// SCREEN NAVIGATION
+// ======================================
+
+function showScreen(id) {
+
+  document.querySelectorAll('.screen').forEach(screen => {
+    screen.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+
+  window.scrollTo(0,0);
+}
+
+
+// ======================================
+// YES / NO QUESTION
+// ======================================
+
+function sayYes() {
+  showScreen('celebration');
+  confetti();
+  startMusic();
+}
+
+function sayNo() {
+
+  document.getElementById('noMessage')
+  .classList.remove('hidden');
+
+  const button = document.getElementById('noBtn');
+
+  button.style.transform =
+  `translate(${Math.random()*55-27}px,
+  ${Math.random()*35-17}px)`;
+
+  floatEmoji('💔');
+  floatEmoji('🥺');
+}
+
+
+// ======================================
+// PASSWORD SYSTEM
+// ======================================
+
+let enteredPassword = "";
+
+function press(number) {
+
+  if(enteredPassword.length >= 4) return;
+
+  enteredPassword += number;
+
+  updateDots();
+
+  if(enteredPassword.length === 4) {
+    setTimeout(checkPassword,400);
+  }
+}
+
+function updateDots() {
+
+  document.getElementById('dots').innerText =
+  Array.from({length:4},(_,i)=>
+  i < enteredPassword.length ? '●' : '○'
+  ).join(' ');
+}
+
+function clearPin() {
+  enteredPassword = "";
+  updateDots();
+}
+
+function backspace() {
+  enteredPassword = enteredPassword.slice(0,-1);
+  updateDots();
+}
+
+function checkPassword() {
+
+  if(enteredPassword === SECRET_PASSWORD) {
+
+    document.getElementById('password')
+    .classList.remove('active');
+
+    document.getElementById('birthday')
+    .classList.add('active');
+
+    window.scrollTo(0,0);
+
+    confetti();
+    startMusic();
+
+  } else {
+
+    document.getElementById('error').innerText =
+    "Oops! That's not it. Try again, sweetheart! 💗";
+
+    enteredPassword = "";
+    updateDots();
+
+    floatEmoji('💗');
+  }
+}
+
+
+// ======================================
+// FLOATING HEARTS
+// ======================================
+
+function floatEmoji(emoji) {
+
+  const element = document.createElement('div');
+
+  element.className = 'floating';
+  element.innerText = emoji;
+
+  element.style.left = Math.random()*95 + 'vw';
+  element.style.fontSize = '24px';
+
+  document.body.appendChild(element);
+
+  setTimeout(()=>element.remove(),7000);
+}
+
+setInterval(()=>{
+
+  const emojis = ['💗','💕','✨','🌸','🦋'];
+
+  floatEmoji(emojis[
+    Math.floor(Math.random()*emojis.length)
+  ]);
+
+},1300);
+
+
+// ======================================
+// CONFETTI
+// ======================================
+
+function confetti() {
+
+  const canvas = document.getElementById('confetti');
+  const ctx = canvas.getContext('2d');
+
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
+
+  let particles = [];
+
+  for(let i=0;i<120;i++) {
+
+    particles.push({
+      x:Math.random()*canvas.width,
+      y:-Math.random()*canvas.height,
+      size:Math.random()*7+3,
+      speed:Math.random()*4+2
+    });
+
+  }
+
+  let frame = 0;
+
+  function draw() {
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    particles.forEach(p=>{
+
+      ctx.fillStyle =
+      ['#f49ab9','#c99bea','#ffd6a5','#fff']
+      [Math.floor(Math.random()*4)];
+
+      ctx.fillRect(p.x,p.y,p.size,p.size);
+
+      p.y += p.speed;
+      p.x += Math.sin(p.y/20);
+
+    });
+
+    frame++;
+
+    if(frame < 140) {
+      requestAnimationFrame(draw);
+    } else {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+    }
+  }
+
+  draw();
+}
+
+
+// ======================================
+// PHOTO / PAGE SCROLL
+// ======================================
+
+function scrollToSection(id) {
+
+  document.getElementById(id)
+  .scrollIntoView({behavior:'smooth'});
+
+}
+
+
+// ======================================
+// HIDDEN LOVE MESSAGES
+// ======================================
+
+function reveal(button,message) {
+
+  button.classList.toggle('revealed');
+
+  if(button.classList.contains('revealed')) {
+    button.innerText = message;
+  } else {
+    button.innerText = "Tap Me 💌";
+  }
+
+}
+
+
+// ======================================
+// BIRTHDAY CAKE
+// ======================================
+
+function cutCake() {
+
+  document.getElementById('cake').innerText = '🍰';
+
+  document.getElementById('cakeText').innerText =
+  "A sweet slice just for you! 🥳❤️";
+
+  confetti();
+}
+
+function blowCandles() {
+
+  document.getElementById('cakeText').innerText =
+  "Your wish is on its way! ✨❤️";
+
+  confetti();
+}
+
+
+// ======================================
+// FINAL SECRET MESSAGE
+// ======================================
+
+function showSecret() {
+
+  document.getElementById('secret')
+  .classList.remove('hidden');
+
+  confetti();
+
+}
+
+
+// ======================================
+// BACKGROUND MUSIC
+// Original soft generated melody
+// ======================================
+
+let audioContext;
+let musicPlaying = false;
+let musicTimer;
+let noteIndex = 0;
+
+const melody = [
+  261.63,329.63,392,329.63,
+  293.66,349.23,440,392
+];
+
+function playNote() {
+
+  if(!musicPlaying || !audioContext) return;
+
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  oscillator.type = 'sine';
+
+  oscillator.frequency.value =
+  melody[noteIndex % melody.length];
+
+  gain.gain.setValueAtTime(
+  0.0001,audioContext.currentTime);
+
+  gain.gain.exponentialRampToValueAtTime(
+  0.025,audioContext.currentTime+0.1);
+
+  gain.gain.exponentialRampToValueAtTime(
+  0.0001,audioContext.currentTime+0.8);
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime+0.85);
+
+  noteIndex++;
+}
+
+function startMusic() {
+
+  if(!audioContext) {
+    audioContext = new (
+      window.AudioContext ||
+      window.webkitAudioContext
+    )();
+  }
+
+  audioContext.resume();
+
+  if(musicPlaying) return;
+
+  musicPlaying = true;
+
+  playNote();
+
+  musicTimer = setInterval(playNote,750);
+
+  document.getElementById('musicBtn').innerText = '♫';
+}
+
+function toggleMusic() {
+
+  if(musicPlaying) {
+
+    musicPlaying = false;
+    clearInterval(musicTimer);
+
+    document.getElementById('musicBtn')
+    .innerText = '🔇';
+
+  } else {
+
+    startMusic();
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
